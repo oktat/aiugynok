@@ -97,6 +97,33 @@ Kereshető lista kérése, üres állapotjelöléssel.
 
 Stílus kérés.
 
+## Devin-CLI
+
+```bash
+docker run --rm -it \
+  -v "$(pwd)":/workspace \
+  -v devin-config:/root/.config/devin \
+  -w /workspace \
+  devin-sandbox:latest
+```
+
+
+```cmd
+docker run --rm -it ^
+  -v "%CD%":/workspace ^
+  -v devin-config:/root/.config/devin ^
+  -w /workspace ^
+  devin-sandbox:latest
+```
+
+```powershell
+docker run --rm -it `
+  -v ${PWD}:/workspace `
+  -v devin-config:/root/.config/devin `
+  -w /workspace `
+  devin-sandbox:latest
+```
+
 ## Deploy
 
 A Deploy (telepítés, üzembehelyezés) során ügyeljünk arra, hogy
