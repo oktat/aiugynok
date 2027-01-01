@@ -55,7 +55,7 @@ docker run --rm -it ^
 A következő GitHub tárolóban találunk néhány scriptet, ami
 Docker konténerben futtatja a freebuffot.
 
-* [https://github.com/oktat/freebuff-sandbox.git](https://github.com/oktat/freebuff-sandbox.git)
+* [https://github.com/oktat/ai_sandbox.git](https://github.com/oktat/ai_sandbox.git)
 
 ## 2. Biztonságos munkakörnyezet
 
