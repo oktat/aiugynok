@@ -8,7 +8,7 @@ AI használati módok:
 * kódoló aszisztens
 * kódolóügynök
 
-A kódolóügynök eszközthasznált, fájlt módosít, terminálparancsokat
+A kódolóügynök eszközt használ, fájlt módosít, terminálparancsokat
 hajt végre, emberi felügyelet mellett.
 
 Folyamat:
@@ -31,8 +31,8 @@ A prompt szerkezete:
 
 Első körben a freebuff ügynököt fogjuk használni.
 A telepítéshez ugyan kínál egy egyszerű utasítást,
-de mi docker konténerben fogjuk futtatni, mivel nem
-garantált, hogy nem lát ki a projekt könyvtárán kívül.
+de mi docker konténerben fogjuk futtatni, a biztonság kedvéért.
+Konténer nélkül nem garantált, hogy nem lát ki a projekt könyvtárán kívül.
 
 A Freebuff maga nem kínál homokozó (sandbox) mechanizmust.
 
