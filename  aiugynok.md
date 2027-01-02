@@ -182,7 +182,8 @@ A terv rendben. Hajtsd végre a módosításokat a `src/app/features/tasks/tasks
 
 ### Lehetsége hibák
 
-Ingyenes CLI AI-ügynököknél (mint a Devin-CLI vagy a Freebuff) a legtöbb órai elakadás nem a modell „butaságából” jön, hanem a hiányos határkijelölésből. Az alábbi rövid katalógus gyorsan visszatereli az ügynököt a helyes útra anélkül, hogy újraindítanád a munkamenetet.
+Ingyenes CLI AI-ügynököknél (mint a Devin-CLI vagy a Freebuff) a legtöbb elakadás nem a modell „butaságából” jön, hanem a hiányos határkijelölésből. Az alábbi rövid listában áttkikntjük
+mit tehetünk a munkamenet elkerülése nélkül.
 
 1 lehetőség:
 
