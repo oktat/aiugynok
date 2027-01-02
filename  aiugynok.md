@@ -1,5 +1,16 @@
 # AI ügynök használata
 
+## Tartalomjegyzék
+
+* [Tartalomjegyzék](#tartalomjegyzék)
+* [1. Az AI ügynök](#1-az-ai-ügynök)
+* [2. Biztonságos munkakörnyezet](#2-biztonságos-munkakörnyezet)
+* [3. Jó feladatleírás](#3-jó-feladatleírás)
+* [Angular UI fejlesztés](#angular-ui-fejlesztés)
+* [Devin-CLI](#devin-cli)
+* [Mintaprojekt az ügynöknek](#mintaprojekt-az-ügynöknek)
+* [Deploy](#deploy)
+
 ## 1. Az AI ügynök
 
 AI használati módok:
@@ -29,16 +40,18 @@ A prompt szerkezete:
 
 #### Telepítés
 
-Első körben a freebuff ügynököt fogjuk használni.
+Első körben a **freebuff** ügynököt fogjuk használni.
 A telepítéshez ugyan kínál egy egyszerű utasítást,
 de mi docker konténerben fogjuk futtatni, a biztonság kedvéért.
 Konténer nélkül nem garantált, hogy nem lát ki a projekt könyvtárán kívül.
 
 A Freebuff maga nem kínál homokozó (sandbox) mechanizmust.
-
 A hivatalos biztonsági útmutató csak azt javasolja, hogy
 "git verziókezelést használjon", "ne tegyen jelszavakat a
 projektbe", "ellenőrizze a diffet".
+
+Készítsünk egy run_freebuff.bat nevű állományt, amivel docker konténerben
+futtatjuk az ügynököt.
 
 _run_freebuff.bat_:
 
@@ -51,12 +64,30 @@ docker run --rm -it ^
   sh -c "apt update && apt install -y --no-install-recommends git ca-certificates && npm i -g freebuff && freebuff"
 ```
 
-A következő GitHub tárolóban találunk néhány scriptet, ami
+Ha Windowson a Docker-Desktop telepítve van, de nincs útvonalban
+a docker parancs, keressük meg a telepítés helyét és írjuk be a teljes útvonalat.
+
+A következő GitHub tárolóban további scripteket találunk, ami
 Docker konténerben futtatja a freebuffot.
 
 * [https://github.com/oktat/ai_sandbox.git](https://github.com/oktat/ai_sandbox.git)
 
+A futtató scripteket érdemes betenni egy a fájlrendszerben valahova, de hívni mindig az
+adott projekt gyökérkönyvtárából hívjuk.
+
+Windows esetén például:
+
+* C:\bin\run_freebuff.bat
+
+A bin könyvtárat útvonalba is tehetjük, ha nincs útvonalban, akkor a hívás például:
+
+```cmd
+c:\bin\run_freebuff.bat
+```
+
 ## 2. Biztonságos munkakörnyezet
+
+A meglévő munkánk biztonsága érdekében érdemes betartani néhány szabályt:
 
 * Külön git ágon dolgozzunk.
 * A megfelelő állaptot tároljuk.
@@ -64,11 +95,11 @@ Docker konténerben futtatja a freebuffot.
 * Használjuk diff-t.
 * Használjuk a --sandbox kapcsolót, vagy futtassunk konténerben.
 
-```bash
---sandbox
-```
-
-Éles .env fájlt nem adunk át.
+Éles .env fájlt nem adunk át az ügynöknek. Backend programozásnál,
+általában van egy .env fájl, ami alapesetben csak fejlesztéshez
+szükséges adatokat tartalmazza. Ha beüzemeljük az alkalmazást,
+azt soha ne másoljuk a projekt könyvtárába, tartsuk külön,
+olyan mappában, amit az ügynök nem lát.
 
 ### Biztonságios munkakörnyezet gyakorlat
 
@@ -79,18 +110,23 @@ Szolgáltatás készítése. Figyeljük az ügynök munkáját.
 Ugyanazt a munkafeladatot készítsük el három különböző prompttal.
 Hasonlítsuk össze a kimenet minőségét.
 
-Angular komponens készítése, Git használattal.
-
 ## 3. Jó feladatleírás
 
 A kontextus ne legyen túl nagy.
 
 Első körben előbb tervet kérünk és csak utána kódot.
+A házirendet érdemes az AGENTS.md fájlba írni, akár
+magyar nyelven. Az elvégzendő feladatokat írjuk a
+promptba.
 
 * AGENTS.md - házirend
 * prompt - napi megbízás
 
 ### Laravel fejlesztéshez példa
+
+Laravel fejlesztéshez a projket gyökérkönyvtárban hozzunk létre egy
+AGENTS.md nevű fájlt. Írjuk bele a "házirendet", azaz a szabályokat,
+amiket megkövetelünk az ügynöktől.
 
 ```markdown
 # AGENTS.md
@@ -116,6 +152,10 @@ Első körben előbb tervet kérünk és csak utána kódot.
 - 3-5 mondatos összefoglaló + a pontos fájlnevek, amelyek változtak.
 ```
 
+A promptot írhatjuk Markdown, az ügynökök azt ismerik.
+A következő prompt példák Markdownban íródtak. A Markdown
+használata nem kötelező.
+
 Ez megy a promptba:
 
 ```markdown
@@ -130,6 +170,9 @@ Ez megy a promptba:
 Az első promtba csak tervet kérünk. Ha AI-nak van /plan vagy /ask módja azt is használhatjuk.
 
 ### Angualr fejlesztéshez példa
+
+Angular a projekt generálása során eleve felkínálja AGENTS.md fájl létrehozást.
+Ha ezt kértük, a következőket egszerűen másoljuk a fájl végére.
 
 ```markdown
 # AGENTS.md
@@ -149,6 +192,8 @@ Az első promtba csak tervet kérünk. Ha AI-nak van /plan vagy /ask módja azt 
 
 ```
 
+A promptot itt is írhatjuk Markdownban.
+
 ```markdown
 # Kontextus
 - Van egy meglévő standalone komponens (`src/app/features/tasks/tasks.component.ts`), amely jelenleg egy fix mock listát jelenít meg.
@@ -158,7 +203,7 @@ Az első promtba csak tervet kérünk. Ha AI-nak van /plan vagy /ask módja azt 
 
 ```
 
-Mint a Laravele mintánál itt is, első promtba csak tervet kérünk. Ha AI-nak van /plan vagy /ask módja azt is használhatjuk.
+Mint a Laravel mintánál itt is, első promtba csak tervet kérünk. Ha AI-nak van /plan vagy /ask módja azt is használhatjuk.
 
 1 kör prompt:
 
@@ -196,7 +241,7 @@ mit tehetünk a munkamenet elkerülése nélkül.
 
 * Tünet: Kitalál nem létező API-t vagy szervízmetódust.
 * Valószínű ok: Nem látt a pontos nevet.
-* Javítás: "Ne írj új HTTP-hívást, a meglévő ''TaskService.getTasks() metódust használd.
+* Javítás: "Ne írj új HTTP-hívást, a meglévő **TaskService.getTasks()** metódust használd.
 * Megelőzés: Mindig add meg a pontos osztály- és metódusnevet.
 
 3 lehetőség:
@@ -394,6 +439,34 @@ docker run --rm -it `
   -w /workspace `
   devin-sandbox:latest
 ```
+
+## Mintaprojekt az ügynöknek
+
+Az ügynököknek átadhatunk egy mintaprojektet is.
+Mondjuk meg neki, hogy hol van a mintaprojekt, és
+használja referenciaként.
+
+```cmd
+docker run --rm -it ^
+  -v "%CD%":/workspace ^
+  -v "C:\ut\a\mintarepohoz":/reference:ro ^
+  -v freebuff-config:/root/.config/manicode ^
+  -w /workspace ^
+  node:22-bookworm-slim ^
+  sh -c "apt update && apt install -y --no-install-recommends git ca-certificates && npm i -g freebuff && freebuff"
+```
+
+A docker scriptünkben a mintaprojektet a következő sor csatolja:
+
+```txt
+  -v "C:\ut\a\mintarepohoz":/reference:ro
+```
+
+A csatolás csak olvasható (read-only) módban történik.
+
+A promptban vagy a AGENTS.md fájlban mondjuk meg az ügynöknek,
+hogy a reference nevű könyvtárat használja, mintaprojektnek.
+Mondjuk meg az ügynöknek, hogy ezt a könyvtárat nem írhatja.
 
 ## Deploy
 
