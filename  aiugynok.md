@@ -80,14 +80,16 @@ Szolgáltatás készítése. Figyeljük az ügynök munkáját.
 Ugyanazt a munkafeladatot készítsük el három különböző prompttal.
 Hasonlítsuk össze a kimenet minőségét.
 
-
 Angular komponens készítése, Git használattal.
 
 ## 3. Jó feladatleírás
 
 A kontextus ne legyen túl nagy.
 
-Előbb tervet kérünk és csak utána kódot.
+Első körben előbb tervet kérünk és csak utána kódot.
+
+* AGENTS.md - házirend
+* prompt - napi megbízás
 
 ### Laravel fejlesztéshez példa
 
@@ -126,6 +128,8 @@ Ez megy a promptba:
 - A táblában description nem kötelező mező.
 ```
 
+Az első promtba csak tervet kérünk. Ha AI-nak van /plan vagy /ask módja azt is használhatjuk.
+
 ### Angualr fejlesztéshez példa
 
 ```markdown
@@ -154,6 +158,74 @@ Ez megy a promptba:
 - Bővítsd ki a `TasksComponent`-et üres lista állapottal („Nincs még feladat”) és egy „Újratöltés” gombbal, amely újrahívja a `TaskService.getTasks()` metódust. Szerkeszd a meglévő komponenst (ne hozz létre új modult).
 
 ```
+
+Mint a Laravele mintánál itt is, első promtba csak tervet kérünk. Ha AI-nak van /plan vagy /ask módja azt is használhatjuk.
+
+1 kör prompt:
+
+```markdown
+# Kontextus
+- Van egy meglévő standalone komponens (`src/app/features/tasks/tasks.component.ts`).
+
+# Feladat
+- Csak rövid megvalósítási tervet és az érintett fájlok listáját add meg az üres lista állapothoz és az „Újratöltés” gombhoz.
+
+# Korlátok
+- Még ne módosíts egyetlen fájlt sem.
+
+```
+
+2 kör prompt:
+
+```markdown
+A terv rendben. Hajtsd végre a módosításokat a `src/app/features/tasks/tasks.component.ts` fájlban az `AGENTS.md` szabályai szerint.
+```
+
+### Lehetsége hibák
+
+Ingyenes CLI AI-ügynököknél (mint a Devin-CLI vagy a Freebuff) a legtöbb órai elakadás nem a modell „butaságából” jön, hanem a hiányos határkijelölésből. Az alábbi rövid katalógus gyorsan visszatereli az ügynököt a helyes útra anélkül, hogy újraindítanád a munkamenetet.
+
+1 lehetőség:
+
+* Tünet: Új migrációs hoz létre a meglévő szerkesztése helyett.
+* Valószínű ok: Nem volt egyértelmű, hogy szerkesztésről van szó.
+* Javítás: Töröld az új migrációt és csak a meglévőt szerkeszd.
+* Megelőzés: Promptba: "ne hozz létre újat".
+
+2 lehetőség:
+
+* Tünet: Kitalál nem létező API-t vagy szervízmetódust.
+* Valószínű ok: Nem látt a pontos nevet.
+* Javítás: "Ne írj új HTTP-hívást, a meglévő ''TaskService.getTasks() metódust használd.
+* Megelőzés: Mindig add meg a pontos osztály- és metódusnevet.
+
+3 lehetőség:
+
+* Tünet: Átír mellékfájlokat (routing, .env, environment)
+* Valószínű ok: Túl tág mozgástér vagy hiányzó tiltás
+* Javítás: "Állítsd vissza a git checkout segítségével a nem kért fájlokat; csak megadott fájl maradjon.
+* Megelőzés: Rögzísd a tiltott fájlokat az AGENTS.md-ben.
+
+4 lehetőség:
+
+* Tünet: Új csomagot akar telepíteni
+* Valószínű ok: Nem kapott "no new deps" korlátot.
+* Javítás: "Ne futtass composer require vagy npm install parancsot; oldd meg beépített eszközzel".
+* Megelőzés: Tedd be a korlátok közzé a csomagtelepítés tilalmát.
+
+5 lehetőség:
+
+* Tünet: Túl nagy diff/félreértett kérés.
+* Valószínű ok: Túl sok elvárás egy körben.
+* Javítás: "Állj le, mutasd a tervet 5 sorban, és csak TaskComponent üres állapotát csináld meg.
+* Megelezőés: Első körben legyen előbb terv kérés, majd több prompt.
+
+6 lehetőség:
+
+* Tünet: any típus vagy down() metódus elhagyása
+* Valószínű ok: Lazább generálási alapértelmezés
+* Javítás: "Javítsd ki a TypeScript típusokat any nélkül, és állítsd vissza a migráció down() metódusát.
+* Megelőzés: Tartsd ben az AGENTS.md-ben a strict/biztonsági szabályt.
 
 ### Jó feladatleírás gyakorlat
 
