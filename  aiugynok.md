@@ -239,6 +239,16 @@ Vészforgatókönyv:
 * Tiltott fájlok érintetlenek (.env, environment, lockfájlok)
 * Nincs váratlan csomagtelepítés (composer.json/package.json)
 
+Backend:
+
+* A migráció down() metódus megvan és visszavonható.
+* Oszlopnevek, kötelező és nullable/dátum típus egyeznek.
+
+Frontend:
+
+* A Standalone komponens-szerkezet és névkonvenció megmaradt.
+* Nincs any típus, és meglévő szolgáltatás metódus lett meghívva.
+
 ### Jó feladatleírás gyakorlat
 
 Kereshető lista kérése, üres állapotjelöléssel.
