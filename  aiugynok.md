@@ -227,6 +227,18 @@ Ingyenes CLI AI-ügynököknél (mint a Devin-CLI vagy a Freebuff) a legtöbb ó
 * Javítás: "Javítsd ki a TypeScript típusokat any nélkül, és állítsd vissza a migráció down() metódusát.
 * Megelőzés: Tartsd ben az AGENTS.md-ben a strict/biztonsági szabályt.
 
+Vészforgatókönyv:
+
+* Ne vitatkozz a chatben. Csak javítsd.
+* Szűkíts egyetlen tényre. Csak a konkrét tiltást és célfájlt nevezd meg.
+
+### Diff-ellenőrző lista
+
+* Csak a kért fájlok szerepelnek a git status/diff listában.
+* Nem keletkezett felesleges új fájl.
+* Tiltott fájlok érintetlenek (.env, environment, lockfájlok)
+* Nincs váratlan csomagtelepítés (composer.json/package.json)
+
 ### Jó feladatleírás gyakorlat
 
 Kereshető lista kérése, üres állapotjelöléssel.
