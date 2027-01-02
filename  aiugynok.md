@@ -36,10 +36,9 @@ Konténer nélkül nem garantált, hogy nem lát ki a projekt könyvtárán kív
 
 A Freebuff maga nem kínál homokozó (sandbox) mechanizmust.
 
-A hivatalos biztonsági útmutató csak azt javasolja, hogy 
-"git verziókezelést használjon", "ne tegyen jelszavakat a 
+A hivatalos biztonsági útmutató csak azt javasolja, hogy
+"git verziókezelést használjon", "ne tegyen jelszavakat a
 projektbe", "ellenőrizze a diffet".
-
 
 _run_freebuff.bat_:
 
@@ -255,9 +254,121 @@ Kereshető lista kérése, üres állapotjelöléssel.
 
 ## Angular UI fejlesztés
 
-Stílus kérés.
+UI fejlesztése esetén az alábbi kéréseket érdemes megfontolni.
+
+Téma:
+
+* Világos (light) - tiszta nappali olvasáshoz, világos háttérrel
+* Sötét (dark) - kontrasztos, sötét felületek, szemkímélő
+* Nagy kontrasztú (high-contrast) - akadálymentesítésre, éles határvonalak
+
+Hangulat esztétika:
+
+* Minimál/letisztult - kevés díszítés, sok levegő, fókusz a tartalom.
+* Modern/tech - finom árnyékok, határozott tipográfia, letisztult kártyák.
+* Üzleti/vállalati - konzervatív, táblázat- és adatbarát, visszafogott színek.
+* Játékos/barátságo - kerekebb sarkok, élénkebb kiemelések, mikrointerakciók.
+* Szerkesztőségi (editorial) - újság/blog-jelleg, erősebb címsor-hierachia.
+* Glassmorphin/soft UI - áttetsző vagy lágy domború felületek (könnyen olvashatatlanná válik)
+
+Sűrűség és térköz:
+
+* Kompakt (dense) - szűkebb padding, több sor a táblázatban, admin/dashboard jelleg.
+* Kiegyensúlyozott (default) - átlagos térköz, általános webalkalmazás.
+* Szellős (spacious) - nagyobb margók, kényelmes űrlap- és kártyaelrendezés.
+
+Sarkok, szegélyek és mélység:
+
+* Éles/szögletes - 0 vagy minimális lekerekítés
+* Enyhén kerekített - tipikus UI alap (4-8 px).
+* Pill/erősen kerekített - gomboknál, kártyáknál.
+* Lapos (flat) - árnyékok nélkül, vékony 1px szegéllyel.
+* Rétegzett/emelt - finom box-shadow rétegekkel.
+
+Szín- és tipográfia-irány:
+
+* Színséma: monokróm, semleges + 1 kiemelő szín, márkaszínes, státuszszínes (zöld/sárga/piros csak visszajelzséhez)
+* Betűsítlus: sans-serif UI, monospace a kódokhoz, táblázatos számok.
+
+A márkaszínes, ha egy cégnek van saját arculati színe.
+A státszszínes azt jelenti, bizonyos színeket csak adott állapotok jelzésére tartunk fent.
+
+* zöld: siker, sikeres mentés.
+* sárga: figyelem, hamarosan lejáró időkorlát
+* piros: hiba, sikertelen kérés, törlés
+* kék/szürke: folyamatban, piszkozat, tájékoztató
+
+Korlátok:
+
+* Az ügynöknek mondjuk meg, hogy használja a meglévő megoldást (Bootstrap, SCSS, Angular Material)
+* Ne telepítsen új UI könyvtárat.
+* Ne írja felül a globális témákat, ha csak komponensről van szó.
+
+Prompt minta:
+
+```markdown
+# Stílus
+- Téma: világos (sötét mód-előkészítés nélkül)
+- Hangulat: minimál, üzleti
+- Sűrűség: kiegyensúlyozott
+- Felületek: enyhén kerekített sarkok, lapos stílus (1px szegély, nincs erős árnyék)
+- Korlát: csak a komponens saját stílusát szerkeszd, ne telepíts UI-csomagot.
+
+```
+
+Admin felülethez egysoros példa:
+
+```txt
+Stílus: világos, üzleti/minimál, kompakt, 
+lapos 1px szegélyek 4px sarokkal, 
+semleges + státuszszínek, tabular-nums.
+```
+
+A tabular-nums példa:
+
+```css
+.price-col, .countdown {
+  font-variant-numeric: tabular-nums;
+}
+
+```
+
+Hatása: Minden szám ugyanolyan széles.
+
+Webshop felülethez egysoros példa:
+
+```txt
+Stílus: világos, modern/barátságos, 
+kiegyensúlyozott, enyhén emelt kártyák 8px 
+sarokkal, márkaszín + 1 kiemelő CTA.
+```
+
+Portfólió egysoros példa:
+
+```txt
+Stílus: sötét vagy szerkesztőségi, szellős, 
+éles/minimál 0–2px keretek, monokróm + 
+1 kiemelő, erős címsor-hierarchia.
+```
+
+Használat promptban példa:
+
+```markdown
+# Feladat
+- Készítsd el a `TasksComponent` megjelenítését.
+
+# Stílus
+- Admin: világos, üzleti/minimál, kompakt, 
+- lapos 1px szegélyek 4px sarokkal, 
+- semleges + státuszszínek, tabular-nums.
+
+# Korlátok
+- Csak a komponens saját stílusát szerkeszd, ne telepíts UI-csomagot.
+```
 
 ## Devin-CLI
+
+Az alábbikaban példát látunk a Devin-CLI indítására különböző terminálokban, dockerben:
 
 ```bash
 docker run --rm -it \
@@ -266,7 +377,6 @@ docker run --rm -it \
   -w /workspace \
   devin-sandbox:latest
 ```
-
 
 ```cmd
 docker run --rm -it ^
