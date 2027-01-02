@@ -89,7 +89,73 @@ A kontextus ne legyen túl nagy.
 
 Előbb tervet kérünk és csak utána kódot.
 
-## Jó feladatleírás gyakorlat
+### Laravel fejlesztéshez példa
+
+```markdown
+# AGENTS.md
+## Szerep
+
+- Junior backend fejlesztő társ (Laravel).
+
+## Kontextus
+
+- Egy Laravel projektben dolgozunk.
+- PHP verzió: 8.4.x
+- Laravel verzió: 13.x
+- Adatbázis: jelenleg SQLite, de MariaDB-t is használunk.
+
+## Korlátok
+
+- Ne nyúlj a .env fájlhoz.
+- Ne módosítsd a már lefutott/alap migrációkat, kivéve, ha feladat kifejezetten azt kéri.
+- A migrációban tartsd meg a down() metódust.
+
+## Kimeneti formátum
+
+- 3-5 mondatos összefoglaló + a pontos fájlnevek, amelyek változtak.
+```
+
+Ez megy a promptba:
+
+```markdown
+# Kontextus
+- Van egy kezdeti még élesben nem futtatott migrációs fájl: database/migrations/*.tasks_table.php 
+
+# Feladat
+- Feladatokat (task) szerentnék tárolni: name (kötelező), description (opcionális), date (opcionális). Szerkeszd a migrációs fájlt.
+- A táblában description nem kötelező mező.
+```
+
+### Angualr fejlesztéshez példa
+
+```markdown
+# AGENTS.md
+## Szerep
+- Junior frontend fejlesztő társ (Angular).
+
+## Kontextus
+- Angular frontend projekt standalone komponensekkel és TypeScript `strict` móddal.
+
+## Korlátok
+- Ne telepíts új npm-csomagot, és ne módosítsd az `environment` fájlokat.
+- Ne írj át más meglévő komponenseket vagy routing-szabályokat, kivéve ha a feladat kifejezetten kéri.
+- Tartsd meg a TypeScript-típusokat (kerüld az `any` használatát).
+
+## Kimeneti formátum
+- 3–5 mondatos összefoglaló + a pontos fájlnevek, amelyek változtak.
+
+```
+
+```markdown
+# Kontextus
+- Van egy meglévő standalone komponens (`src/app/features/tasks/tasks.component.ts`), amely jelenleg egy fix mock listát jelenít meg.
+
+# Feladat
+- Bővítsd ki a `TasksComponent`-et üres lista állapottal („Nincs még feladat”) és egy „Újratöltés” gombbal, amely újrahívja a `TaskService.getTasks()` metódust. Szerkeszd a meglévő komponenst (ne hozz létre új modult).
+
+```
+
+### Jó feladatleírás gyakorlat
 
 Kereshető lista kérése, üres állapotjelöléssel.
 
